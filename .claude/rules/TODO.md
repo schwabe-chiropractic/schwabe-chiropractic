@@ -916,3 +916,12 @@ Barrido por hash perceptual: imágenes fuente de cada frame del Figma contra los
 | [x] | #41 Derek eligió labels cortos: default del prop Button Label en What Makes This Different, Colorado Shockwave y Shockwave Bridge → "Visit Colorado Shockwave®"; Patient Stories → "More Colorado Shockwave® stories". Medido a 375/390: entran en una línea | / · /care · care pages · /patient-stories | — |
 | [x] | #41 Fees: label → "Colorado Shockwave® pricing" (default del prop en Shockwave Fees, OK de Pablo). Entra en una línea a 375/390 | /fees-and-policies | — |
 | [x] | 2026-11-12: el hash quedó tipeado `@07d5c8b1` (404 en jsDelivr, sitio sin CSS/JS custom). Corregido a `@7d5c8b1` en el head del sitio y republicado. Pastel #34, #43, #44, #48 resueltos; #41 respondido y abierto | — | — |
+
+## Derek Slack 2026-11-17: Fees en CMS + gap mobile (2026-11-18)
+
+- [x] Care pages mobile: `.injury-context_grid` row-gap 1.5rem desde medium (antes 2.5rem). Verificado en las 6 care pages a 768 y 390.
+- [x] Colección **Appointment Fees** (`6afdb702d7785efa1fb4f387`): Name, Duration, Fee, Sort Order, Show on Site. 5 items cargados.
+- [x] /fees-and-policies: instancia de *Section / Appointment Fees* desvinculada (era la única). Tabla nueva `.fee-table` (div con roles ARIA, `data-eq-off`, `data-aria-table`) con Collection List a nivel página; Plain Text con Text bindeado a CMS. Orden con `data-cms-sort`, visibilidad del item con Show on Site.
+- [x] `src/utils/aria-table.js`: pasa `.w-dyn-items`/`.w-dyn-item` a rowgroup/row dentro de `[data-aria-table]` (Webflow fuerza list/listitem).
+- [ ] Borrar la `<table>` vieja oculta y el componente *Section / Appointment Fees* (0 instancias) cuando Pablo dé el OK.
+- [ ] Decidir si Wellness Membership pasa a CMS con el mismo patrón.

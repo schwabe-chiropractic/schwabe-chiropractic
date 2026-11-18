@@ -76,11 +76,13 @@ import customSelect from '../utils/custom-select.js'
 import skipLinkFirst from '../utils/skip-link-first.js'
 import hyphenNowrap from '../utils/hyphen-nowrap.js'
 import openings from '../utils/openings.js'
+import ariaTable from '../utils/aria-table.js'
 import cmsSort from '../utils/cms-sort.js'
 
 export default function () {
   armFoucFailsafe()
   cmsSort()
+  ariaTable()
   formatRegistered()
   hyphenNowrap()
   skipLinkFirst()
