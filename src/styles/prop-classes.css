@@ -1,0 +1,307 @@
+/*
+ * Prop-applied classes.
+ *
+ * These classes reach the page through component props (Image "Class",
+ * Button "Button Class", Heading "Title Class", etc.), never through an
+ * element's class list in the Designer. Webflow's Style Manager sees them as
+ * unused, so "Clean up" deletes them and the site breaks (hero and CTA photos
+ * collapse, button icons lose their circle). That happened on 2026-12-06.
+ *
+ * Copied verbatim from the published Webflow CSS of both sites
+ * (schwabe.webflow.shared.ef3c15456 and colorado-shockwave-wup.webflow.shared.533a47c9a),
+ * so with both present nothing changes; once this ships, the Designer copies can
+ * be cleaned up safely. Where the two sites differ, the Colorado Shockwave value
+ * is scoped with html[data-wf-site].
+ *
+ * Breakpoints match Webflow: 991 tablet, 767 mobile landscape, 479 mobile.
+ * Not here because they have no styles of their own (JS hooks or unused):
+ * cc-accordion, cc-np, inquiry_submit, marquee-wrapper.
+ *
+ * When a component gets a new prop-applied class, add its CSS here, not in the Designer.
+ */
+
+.button.cc-icon-circle {
+  grid-column-gap: 0.8em;
+  padding-top: 0.4em;
+  padding-bottom: 0.4em;
+  padding-right: 0.5333em;
+}
+
+.button.cc-slider-nav {
+  border-width: 1px;
+  border-color: var(--_color---brand--beige);
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--_color---brand--beige);
+  background-color: #0000;
+  flex: none;
+  padding: 0;
+}
+
+.button.cc-slider-nav:hover,
+.button.cc-slider-nav:hover:where(
+    .w-variant-c724f47a-c58b-c2a3-8a94-9a874d469339
+  ),
+.button.cc-slider-nav:hover:where(
+    .w-variant-a4b7bb64-94a7-7767-e844-df0eb5f0b5c6
+  ) {
+  background-color: var(--_color---brand--border-strong);
+  color: var(--_color---brand--ink);
+}
+
+.button.cc-slider-nav.cc-light {
+  border-width: 2px;
+  border-color: var(--_color---brand--border);
+  color: var(--_color---brand--ink);
+}
+
+.button.cc-card-full {
+  flex-grow: 1;
+  justify-content: center;
+}
+
+.button.cc-outline-soft {
+  border-color: #cacdb780;
+}
+
+.icon-color.cc-circle-olive {
+  background-color: var(--_color---brand--olive-green);
+  width: 2rem;
+  height: 2rem;
+  color: var(--_color---brand--beige);
+  border-radius: 50%;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.25rem;
+  display: inline-flex;
+}
+
+/* Colorado Shockwave */
+html[data-wf-site='6af279aed6486fe67bc927a1'] .icon-color.cc-circle-olive {
+  background-color: var(--_color---brand--olive-green);
+  width: 2rem;
+  height: 2rem;
+  color: var(--_color---brand--white);
+  border-radius: 50%;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.25rem;
+  display: inline-flex;
+}
+
+.icon-color.cc-circle-teal {
+  background-color: var(--_color---partner--shockwave-teal);
+  width: 2rem;
+  height: 2rem;
+  color: var(--_color---brand--beige);
+  border-radius: 50%;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.25rem;
+  display: inline-flex;
+}
+
+/* Colorado Shockwave */
+html[data-wf-site='6af279aed6486fe67bc927a1'] .icon-color.cc-circle-teal {
+  background-color: var(--_color---partner--schwabe-olive);
+  width: 2rem;
+  height: 2rem;
+  color: var(--_color---brand--beige);
+  border-radius: 50%;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.25rem;
+  display: inline-flex;
+}
+
+.eyebrow-component.cc-rule-left {
+  align-items: center;
+  column-gap: 1rem;
+  display: flex;
+}
+
+.eyebrow-component.cc-rule-left:before,
+.eyebrow-component.cc-rule-left:before:where(),
+.eyebrow-component.cc-rule-left:before:where() {
+  opacity: 0.35;
+  content: '';
+  background-color: currentColor;
+  flex: none;
+  width: 2.5rem;
+  height: 1px;
+}
+
+.eyebrow-component.cc-dot-left {
+  align-items: center;
+  column-gap: 0.75rem;
+  display: flex;
+}
+
+.eyebrow-component.cc-dot-left:before,
+.eyebrow-component.cc-dot-left:before:where(),
+.eyebrow-component.cc-dot-left:before:where() {
+  background-color: var(--_color---brand--olive-green);
+  content: '';
+  border-radius: 50%;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.eyebrow-component.cc-dot-left.cc-clinic-green {
+  color: #76936c;
+}
+
+.eyebrow-component.cc-dot-left.cc-clinic-green:before,
+.eyebrow-component.cc-dot-left.cc-clinic-green:before:where(),
+.eyebrow-component.cc-dot-left.cc-clinic-green:before:where() {
+  background-color: #76936c;
+}
+
+.eyebrow-component.cc-olive {
+  color: var(--_color---brand--olive-green);
+}
+
+/* Colorado Shockwave */
+html[data-wf-site='6af279aed6486fe67bc927a1'] .eyebrow-component.cc-olive {
+  color: var(--_color---brand--forest-green);
+}
+
+.img-component.cc-media-fill {
+  aspect-ratio: auto;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0%;
+}
+
+.img-component.cc-media-portrait {
+  aspect-ratio: 574/800;
+  border-radius: var(--_components---card--border-radius-large);
+}
+
+.heading-text.cc-cta-sm {
+  font-size: var(--_typography---h2--font-size);
+}
+
+.u-italic {
+  font-style: italic;
+}
+
+/* Colorado Shockwave */
+html[data-wf-site='6af279aed6486fe67bc927a1'] .u-italic {
+  font-style: normal;
+}
+
+.u-color-olive {
+  color: var(--_color---brand--olive-green);
+}
+
+/* Colorado Shockwave */
+html[data-wf-site='6af279aed6486fe67bc927a1'] .u-color-olive {
+  color: var(--_color---brand--forest-green);
+}
+
+.u-mw-23 {
+  max-width: 23.125rem;
+}
+
+.u-mw-26 {
+  max-width: 25.875rem;
+}
+
+.u-mw-32 {
+  max-width: 31.5rem;
+}
+
+.u-mw-36 {
+  max-width: 35.5rem;
+}
+
+.u-mw-40 {
+  max-width: 40rem;
+}
+
+.u-mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.u-radius-lg {
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.rooted_quote {
+  border-left: 2px solid var(--_color---brand--divider-on-dark);
+  padding: 1.25rem 0 1.25rem 1.5rem;
+}
+
+.u-max-width-30rem {
+  max-width: 30rem;
+}
+
+.u-max-width-40rem {
+  max-width: 40rem;
+}
+
+.u-text-wrap {
+  text-wrap: wrap;
+}
+
+.u-max-width-29rem {
+  max-width: 29rem;
+}
+
+.u-mt-2xs {
+  margin-top: 0.5rem;
+}
+
+.u-max-width-42-5rem {
+  max-width: 42.5rem;
+}
+
+/* Colorado Shockwave */
+html[data-wf-site='6af279aed6486fe67bc927a1'] .u-soft {
+  color: color-mix(in srgb, currentColor 70%, transparent);
+}
+
+@media screen and (max-width: 991px) {
+  .img-component.cc-media-fill {
+    aspect-ratio: 4/3;
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .img-component.cc-media-fill:where(
+      .w-variant-c724f47a-c58b-c2a3-8a94-9a874d469339
+    ),
+  .img-component.cc-media-fill:where(
+      .w-variant-a4b7bb64-94a7-7767-e844-df0eb5f0b5c6
+    ) {
+    aspect-ratio: 4/3;
+    height: auto;
+    position: relative;
+  }
+
+  .img-component.cc-media-portrait {
+    aspect-ratio: 4/3;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .img-component.cc-media-portrait {
+    aspect-ratio: 574/800;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .button.cc-icon-circle {
+    grid-column-gap: 0.4em;
+  }
+}

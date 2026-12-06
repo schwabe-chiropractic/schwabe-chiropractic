@@ -15,6 +15,16 @@ CDN del bundle: **`@970fb4b`** · último commit pusheado: **`d8553d2`**
 > es aplicar. Detalle en [FIGMA-AUDIT.md](FIGMA-AUDIT.md).
 
 
+## Clases aplicadas por props · Clean up del Style Manager — 2026-12-06
+
+| ✓ | Qué no matchea | Prod | Doc |
+| --- | --- | --- | --- |
+| [x] | *Clean up* borró ~30 clases aplicadas por props (Schwabe 30, CSW 14): fotos de hero/CTA con alto 0 en mobile, íconos de botón cuadrados. Sitios restaurados desde backup (Pablo) y el CSS movido a `src/styles/prop-classes.css` | https://schwabe.webflow.io/team | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| [ ] | Head de los dos sitios todavía apunta a `@a853a77`: cambiar las 3 URLs (2 preload + loader) al commit nuevo y publicar a staging | — | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| [ ] | Recién con el Head actualizado y verificado, se puede correr *Clean up* en el Style Manager. Avisar a Derek que no lo use antes | — | [CONVENTIONS.md](CONVENTIONS.md) |
+| [ ] | La restauración deshizo las imágenes livianas del 2026-12-06 (CTA 0245 en 15 páginas + Blogs Template, Team CTA, Products, Wellness Membership, Our Story, texturas webp, Testimonials). Los assets nuevos siguen en la biblioteca: reasignar | https://schwabe.webflow.io/our-story | — |
+| [ ] | Tagline (eyebrow con línea) desalineado en mobile: `.eyebrow` trae `margin-bottom` 18px dentro de `.eyebrow-row`, la caja mide 36px y la línea queda centrada más abajo que el texto. Re-verificar después del backup | https://schwabe.webflow.io/community-partners | — |
+
 ## Pastel 978216 · ronda Derek 2026-11-12 a 11-16
 
 | ✓ | # | Qué | Nota |

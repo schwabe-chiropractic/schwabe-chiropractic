@@ -154,6 +154,9 @@ Local dev → build → commit dist/ → push to GitHub → jsDelivr serves from
 The Webflow site loads assets directly from jsDelivr CDN at `@main`. During local development, the snippet in `webflow-snippet.html` points to `localhost:8080` with `@main` CDN as the production fallback. jsDelivr aggressively caches `@main` — changes propagate within minutes; use the jsDelivr purge API for immediate updates.
 
 
+### global.js · prop-classes.css (2026-12-06)
+`src/styles/prop-classes.css` holds the CSS of the ~30 classes that only reach the page through component props (`cc-media-fill`, `cc-icon-circle`, `cc-circle-olive`/`-teal`, `cc-cta-sm`, `u-italic`, `u-radius-lg`, `cc-rule-left`, `cc-dot-left`, `u-mw-*`, `u-max-width-*`…). Webflow's Style Manager flags them as unused and *Clean up* deleted them on 2026-12-06; both sites were restored from backup. Rules are copied verbatim from the published CSS (`schwabe.webflow.shared.ef3c15456`, `colorado-shockwave-wup.webflow.shared.533a47c9a`), so with the Designer copies still present nothing changes visually. CSW-only values are scoped with `html[data-wf-site="6af279aed6486fe67bc927a1"]`. Rule: a new prop-applied class gets its CSS here (see CONVENTIONS.md › CSS).
+
 ### global.js · tel-links (2026-10-13)
 `src/utils/tel-links.js` runs from `global.js` on every page: it walks the text nodes in `<main>` and wraps the clinic phone number (720-432-9157 in its common formats) in `<a href="tel:+17204329157" class="u-tel">`. It skips anything already inside `a`, buttons or form fields. Reason: Plain Text props and CMS rich text can't carry a link mid-text (Pastel #19). The `.u-tel` class lives in Webflow (color inherit, underline).
 

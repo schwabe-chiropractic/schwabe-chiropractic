@@ -240,6 +240,7 @@ Components are registered in `src/components.js` as an array of `{ selector, imp
 - PostCSS handles nesting and autoprefixer (stage 2)
 - All CSS extracts to a single `dist/styles.css`
 - No CSS-in-JS, no CSS modules
+- **Classes applied through a component prop live in the repo, not in the Designer.** A class that reaches the page only through a prop string (Image `Class`, Button `Button Class`, Heading `Title Class`) looks unused to Webflow's Style Manager, and *Clean up* deletes it. That broke both sites on 2026-12-06 (hero and CTA photos collapsed, button icons lost their circle). Their CSS is in `src/styles/prop-classes.css`, copied from the published Webflow CSS; differences between the two sites are scoped with `html[data-wf-site="…"]`. A new prop-applied class goes there.
 
 ## Error Handling
 
